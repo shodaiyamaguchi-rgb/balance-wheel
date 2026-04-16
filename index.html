@@ -12,15 +12,17 @@
 
   body {
     font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: #f0f0ff;
+    background: #f4f3f8;
     color: #2d2b3d;
     min-height: 100vh;
   }
 
   /* Hero */
   .hero {
-    background: linear-gradient(135deg, #6c5ce7 0%, #a855f7 50%, #ec4899 100%);
-    padding: 56px 24px 44px;
+    background:
+      linear-gradient(135deg, rgba(123,111,166,0.82) 0%, rgba(154,139,196,0.75) 50%, rgba(196,139,160,0.78) 100%),
+      url('https://images.unsplash.com/photo-1510784722466-f2aa9c52fff6?w=1400&q=80') center/cover no-repeat;
+    padding: 64px 24px 52px;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -28,22 +30,17 @@
   .hero::before {
     content: '';
     position: absolute;
-    top: -40%;
-    left: -20%;
-    width: 140%;
-    height: 180%;
+    top: 0; left: 0; width: 100%; height: 100%;
     background:
-      radial-gradient(circle at 20% 60%, rgba(255,255,255,0.15) 0%, transparent 40%),
-      radial-gradient(circle at 80% 30%, rgba(255,255,255,0.1) 0%, transparent 35%);
+      radial-gradient(circle at 20% 60%, rgba(255,255,255,0.1) 0%, transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(255,255,255,0.08) 0%, transparent 35%);
   }
   .hero::after {
     content: '';
     position: absolute;
-    bottom: -2px;
-    left: 0;
-    right: 0;
+    bottom: -2px; left: 0; right: 0;
     height: 40px;
-    background: #f0f0ff;
+    background: #f4f3f8;
     border-radius: 50% 50% 0 0;
   }
   .hero-content { position: relative; z-index: 1; }
@@ -55,6 +52,7 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     margin-bottom: 12px;
+    animation: fadeSlideUp 0.8s ease-out both;
   }
   .hero h1 {
     font-size: 2rem;
@@ -62,6 +60,7 @@
     color: #fff;
     margin-bottom: 14px;
     line-height: 1.4;
+    animation: fadeSlideUp 0.8s 0.2s ease-out both;
   }
   .hero-sub {
     color: rgba(255,255,255,0.8);
@@ -70,7 +69,44 @@
     line-height: 1.8;
     max-width: 460px;
     margin: 0 auto;
+    animation: fadeSlideUp 0.8s 0.4s ease-out both;
   }
+
+  /* Hero particles */
+  .hero-particles {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0; overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(100%) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-120vh) scale(1); opacity: 0; }
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal:nth-child(2) { transition-delay: 0.1s; }
+  .reveal:nth-child(3) { transition-delay: 0.2s; }
 
   /* Container */
   .container {
@@ -86,7 +122,6 @@
     padding: 28px 28px 24px;
     margin-bottom: 20px;
     box-shadow: 0 4px 20px rgba(108,92,231,0.06);
-    border: none;
   }
   .step-header {
     display: flex;
@@ -98,7 +133,7 @@
     width: 38px;
     height: 38px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #6c5ce7, #a855f7);
+    background: linear-gradient(135deg, #7b6fa6, #9a8bc4);
     color: #fff;
     display: flex;
     align-items: center;
@@ -121,57 +156,39 @@
     line-height: 1.7;
   }
 
-  /* Input rows */
-  .input-grid {
+  /* ===== STEP 1: Score inputs ===== */
+  .score-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-  @media (max-width: 600px) {
-    .input-grid { grid-template-columns: 1fr; }
+  @media (max-width: 640px) {
+    .score-grid { grid-template-columns: 1fr; }
     .hero h1 { font-size: 1.5rem; }
   }
-  .input-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
+  .score-card {
     background: #f8f7ff;
     border-radius: 14px;
-    padding: 12px 16px;
+    padding: 14px 16px;
     border: 2px solid transparent;
-    transition: all 0.2s;
+    transition: all 0.25s;
   }
-  .input-row:hover {
+  .score-card:hover {
     border-color: #e0dbff;
     background: #f3f1ff;
   }
-  .input-row .cat-desc {
-    display: none;
-  }
-  .input-row.show-desc .cat-desc {
-    display: block;
-    width: 100%;
-    font-size: 0.78rem;
-    color: #8b87a0;
-    line-height: 1.65;
-    padding-top: 8px;
-    border-top: 1px dashed #e0dbff;
-    margin-top: 4px;
-  }
-  .input-row .row-main {
+  .score-card-top {
     display: flex;
     align-items: center;
     gap: 10px;
-    width: 100%;
+    margin-bottom: 8px;
   }
-  .cat-toggle {
-    width: 22px;
-    height: 22px;
+  .score-card-top .cat-toggle {
+    width: 22px; height: 22px;
     border-radius: 8px;
     border: 2px solid #c4bfff;
     background: transparent;
-    color: #6c5ce7;
+    color: #7b6fa6;
     font-size: 0.7rem;
     cursor: pointer;
     display: flex;
@@ -180,103 +197,142 @@
     flex-shrink: 0;
     transition: all 0.2s;
     font-weight: 700;
-    line-height: 1;
   }
-  .cat-toggle:hover {
-    background: #6c5ce7;
-    border-color: #6c5ce7;
+  .score-card-top .cat-toggle:hover {
+    background: #7b6fa6;
+    border-color: #7b6fa6;
     color: #fff;
   }
-  .input-row label {
+  .score-card-top label {
     flex: 1;
     font-size: 0.88rem;
     font-weight: 600;
     color: #2d2b3d;
-    white-space: nowrap;
-    cursor: help;
   }
-  .input-row input[type="range"] {
-    flex: 1.2;
-    accent-color: #6c5ce7;
+  .score-reaction {
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: transform 0.3s;
+  }
+  .score-reaction.pop {
+    animation: popEmoji 0.35s ease;
+  }
+  @keyframes popEmoji {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.5) rotate(-8deg); }
+    70% { transform: scale(0.9) rotate(4deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  .score-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .score-slider-row input[type="range"] {
+    flex: 1;
+    accent-color: #7b6fa6;
     height: 6px;
   }
-  .input-row .score-val {
-    width: 34px;
+  .score-badge {
+    min-width: 48px;
     height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
     font-family: 'Outfit', sans-serif;
     font-weight: 700;
-    font-size: 1.05rem;
-    color: #6c5ce7;
-    background: #ede9ff;
+    font-size: 1rem;
     border-radius: 10px;
+    transition: all 0.3s;
+  }
+  .score-comment {
+    margin-top: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-align: right;
+    transition: color 0.3s;
+    min-height: 1em;
+  }
+  .score-card .cat-desc {
+    display: none;
+  }
+  .score-card.show-desc .cat-desc {
+    display: block;
+    font-size: 0.78rem;
+    color: #8b87a0;
+    line-height: 1.65;
+    padding-top: 8px;
+    border-top: 1px dashed #e0dbff;
+    margin-top: 6px;
   }
 
-  /* Weight inputs */
-  .weight-row {
+  /* ===== STEP 2: Weight sliders ===== */
+  .weight-grid {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .weight-card {
     background: #f8f7ff;
     border-radius: 14px;
     padding: 12px 16px;
     border: 2px solid transparent;
-    transition: all 0.2s;
+    transition: all 0.25s;
   }
-  .weight-row:hover {
+  .weight-card:hover {
     border-color: #e0dbff;
     background: #f3f1ff;
   }
-  .weight-row label {
-    flex: 1;
+  .weight-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .weight-card-top label {
+    width: 120px;
     font-size: 0.88rem;
     font-weight: 600;
     color: #2d2b3d;
-    white-space: nowrap;
+    flex-shrink: 0;
   }
-  .weight-row input[type="number"] {
-    width: 60px;
-    padding: 8px;
-    border: 2px solid #e0dbff;
-    border-radius: 10px;
+  .weight-card-top input[type="range"] {
+    flex: 1;
+    accent-color: #c48ba0;
+    height: 6px;
+  }
+  .weight-pct {
+    min-width: 48px;
     text-align: center;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
     font-size: 0.95rem;
-    font-weight: 600;
-    background: #fff;
-    color: #2d2b3d;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    color: #c48ba0;
   }
-  .weight-row input[type="number"]:focus {
-    outline: none;
-    border-color: #6c5ce7;
-    box-shadow: 0 0 0 4px rgba(108,92,231,0.12);
+  .weight-bar-wrap {
+    height: 6px;
+    background: #ede9ff;
+    border-radius: 3px;
+    overflow: hidden;
   }
-  .weight-row .unit {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #a8a3c0;
+  .weight-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #9a8bc4, #c48ba0);
+    transition: width 0.3s ease;
   }
-  .total-bar {
-    margin-top: 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
-    border-radius: 12px;
-    font-size: 0.9rem;
-    font-weight: 600;
+  .weight-hint {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #8b87a0;
+    font-weight: 500;
   }
-  .total-bar.ok { background: #e8ffe8; color: #2d8a4e; }
-  .total-bar.ng { background: #ffe8ee; color: #d4365c; }
-  .total-bar span { font-weight: 700; }
 
   /* Button */
   .btn-wrap { text-align: center; margin: 28px 0; }
   .btn {
-    background: linear-gradient(135deg, #6c5ce7, #a855f7, #ec4899);
+    background: linear-gradient(135deg, #7b6fa6, #9a8bc4, #c48ba0);
     background-size: 200% 200%;
     animation: btnGlow 3s ease infinite;
     color: #fff;
@@ -311,7 +367,7 @@
   }
   .result-header-text h3 {
     font-family: 'Outfit', sans-serif;
-    color: #6c5ce7;
+    color: #7b6fa6;
     font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -327,72 +383,197 @@
     margin: 16px auto 32px;
   }
 
-  /* Gap table */
-  .table-title {
+  /* Loading overlay */
+  .loading-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(244,243,248,0.92);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.4s ease;
+  }
+  .loading-overlay.fade-out { opacity: 0; pointer-events: none; }
+  .loading-spinner {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    border: 4px solid #ede9ff;
+    border-top-color: #7b6fa6;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 20px;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  .loading-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #7b6fa6;
+    animation: loadPulse 1.2s ease-in-out infinite;
+  }
+  @keyframes loadPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* Confetti */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg) scale(0.5); opacity: 0; }
+  }
+
+  /* Score total reveal */
+  .total-score-reveal {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 20px;
+  }
+  .total-score-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #8b87a0;
+    margin-bottom: 8px;
+  }
+  .total-score-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #7b6fa6, #c48ba0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+  .total-score-msg {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #7b6fa6;
+  }
+
+  /* Table row animation */
+  .gap-table tbody tr {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .gap-table tbody tr.row-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Gap cards */
+  .gap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gap-card {
+    background: #faf9ff;
+    border-radius: 14px;
+    padding: 14px 18px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .gap-card.row-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .gap-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .gap-card-label {
     font-size: 0.9rem;
     font-weight: 700;
     color: #2d2b3d;
-    margin-bottom: 12px;
-    padding-left: 4px;
   }
-  .gap-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 4px;
-  }
-  .gap-table th, .gap-table td {
-    padding: 11px 14px;
-    text-align: center;
-    font-size: 0.88rem;
-  }
-  .gap-table th {
-    background: #f3f1ff;
-    font-weight: 600;
-    color: #6c5ce7;
-    font-size: 0.78rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .gap-table th:first-child { border-radius: 10px 0 0 10px; }
-  .gap-table th:last-child { border-radius: 0 10px 10px 0; }
-  .gap-table td {
-    background: #faf9ff;
-  }
-  .gap-table td:first-child {
-    text-align: left;
-    font-weight: 600;
-    border-radius: 10px 0 0 10px;
-  }
-  .gap-table td:last-child {
-    border-radius: 0 10px 10px 0;
-  }
-  .gap-table tr:hover td { background: #f3f1ff; }
-
-  .gap-positive { color: #2d8a4e; font-weight: 700; }
-  .gap-negative { color: #d4365c; font-weight: 700; }
-  .gap-zero { color: #a8a3c0; }
-
-  .gap-bar-cell { width: 110px; }
-  .gap-bar {
-    height: 10px;
-    border-radius: 5px;
-    transition: width 0.4s ease;
-  }
-  .gap-bar.deficit { background: linear-gradient(90deg, #f9a8c9, #ec4899); }
-  .gap-bar.surplus { background: linear-gradient(90deg, #86efac, #22c55e); }
-
-  .priority-tag {
+  .gap-card-tag {
     display: inline-block;
-    padding: 4px 12px;
+    padding: 3px 12px;
     border-radius: 20px;
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.03em;
   }
-  .priority-high { background: #ffe0ea; color: #d4365c; }
-  .priority-mid  { background: #fff3d0; color: #c08800; }
-  .priority-low  { background: #d4fce0; color: #1a7a3a; }
-
+  .tag-high { background: #ffe0ea; color: #b56b7e; }
+  .tag-mid  { background: #fff3d0; color: #c08800; }
+  .tag-low  { background: #d4fce0; color: #1a7a3a; }
+  .gap-bar-track {
+    position: relative;
+    height: 20px;
+    background: #ede9ff;
+    border-radius: 10px;
+    overflow: visible;
+  }
+  .gap-bar-current {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #9a8bc4, #7b6fa6);
+    transition: width 0.8s ease;
+    z-index: 2;
+  }
+  .gap-bar-target {
+    position: absolute;
+    top: -4px;
+    width: 3px;
+    height: 28px;
+    background: #c48ba0;
+    border-radius: 2px;
+    z-index: 3;
+    transition: left 0.8s ease;
+  }
+  .gap-bar-target::after {
+    content: attr(data-label);
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #c48ba0;
+    white-space: nowrap;
+  }
+  .gap-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+  }
+  .gap-bar-labels span {
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .gap-bar-labels .current-label { color: #7b6fa6; }
+  .gap-bar-labels .target-label { color: #c48ba0; }
+  .gap-bar-labels .achieve-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
   .legend {
     margin-top: 20px;
     font-size: 0.78rem;
@@ -411,7 +592,7 @@
   .footer-msg p {
     font-size: 0.95rem;
     font-weight: 600;
-    color: #6c5ce7;
+    color: #7b6fa6;
     line-height: 1.8;
   }
   .footer-msg span {
@@ -427,6 +608,7 @@
 
 <!-- Hero -->
 <div class="hero">
+  <div class="hero-particles" id="particles"></div>
   <div class="hero-content">
     <p class="hero-eyebrow">Design Your Life</p>
     <h1>人生のバランスを、<br>可視化しよう!</h1>
@@ -440,30 +622,27 @@
 <div class="container">
 
   <!-- Step 1 -->
-  <div class="step">
+  <div class="step reveal">
     <div class="step-header">
       <div class="step-number">1</div>
       <div class="step-title">人生のGOALに対する現在地を自己採点</div>
     </div>
-    <p class="step-desc">あなたが人生で目指すGOALに対して、今どれくらい達成できていますか?<br>各領域の満足度を1〜10で正直に評価してください。</p>
-    <div class="input-grid" id="scoreInputs"></div>
+    <p class="step-desc">あなたが人生で目指すGOALに対して、今どれくらい達成できていますか?<br>各領域の満足度を1〜100で正直に評価してください。</p>
+    <div class="score-grid" id="scoreInputs"></div>
   </div>
 
   <!-- Step 2 -->
-  <div class="step">
+  <div class="step reveal">
     <div class="step-header">
       <div class="step-number">2</div>
       <div class="step-title">あなたの人生で大切にしたいものの比重</div>
     </div>
-    <p class="step-desc">豊かな人生を実現するために、各領域にどれだけ比重を置きたいですか?<br>割合(%)で入力してください。合計100%になるように調整してください。</p>
-    <div class="input-grid" id="weightInputs"></div>
-    <div class="total-bar ok" id="totalBar">
-      合計: <span id="totalVal">0</span>%
-      <span id="totalMsg">（各項目に入力してください）</span>
-    </div>
+    <p class="step-desc">スライダーで直感的に重要度のバランスを調整してください。<br>割合は自動的に100%に計算されます。</p>
+    <div class="weight-grid" id="weightInputs"></div>
+    <p class="weight-hint">スライダーを動かすと自動で比率が計算されます</p>
   </div>
 
-  <div class="btn-wrap">
+  <div class="btn-wrap reveal">
     <button class="btn" onclick="analyze()">人生のバランスを診断する</button>
   </div>
 
@@ -471,8 +650,13 @@
   <div id="result">
     <div class="step result-step">
       <div class="step-header">
-        <div class="step-number" style="background:linear-gradient(135deg,#22c55e,#16a34a);">3</div>
+        <div class="step-number" style="background:linear-gradient(135deg,#6aab8d,#5a9476);">3</div>
         <div class="step-title">あなたの人生の診断結果</div>
+      </div>
+      <div class="total-score-reveal">
+        <div class="total-score-label">理想の人生への達成率</div>
+        <div class="total-score-num" id="totalScoreNum">0<span style="font-size:1.5rem">%</span></div>
+        <div class="total-score-msg" id="totalScoreMsg"></div>
       </div>
       <div class="result-header-text">
         <h3>Your Life Balance</h3>
@@ -481,22 +665,10 @@
       <div class="chart-wrap">
         <canvas id="radarChart"></canvas>
       </div>
-      <p class="table-title">人生の優先改善リスト</p>
-      <table class="gap-table">
-        <thead>
-          <tr>
-            <th>人生の領域</th>
-            <th>現在地</th>
-            <th>理想</th>
-            <th>差分</th>
-            <th class="gap-bar-cell">ギャップ</th>
-            <th>優先度</th>
-          </tr>
-        </thead>
-        <tbody id="gapBody"></tbody>
-      </table>
+      <p class="table-title" style="font-size:0.9rem;font-weight:700;color:#2d2b3d;margin-bottom:12px;padding-left:4px;">人生の優先改善リスト</p>
+      <div class="gap-list" id="gapList"></div>
       <p class="legend">
-        理想スコアの算出: 人生のエネルギー総量60ptを、あなたの重要度に応じて配分（上限10 / 下限2）
+        理想スコアの算出: 基準70点を中心に、重要度の偏りに応じてシフト（上限100 / 下限30）
       </p>
     </div>
   </div>
@@ -527,86 +699,226 @@ const CATEGORIES = [
     desc: '自分が生活している環境が穏やかで満たされているかを確認します。生活する上で不便はないか、住んでいる周辺環境の利便性が高いかどうかも意識して評価してみましょう。' },
 ];
 
-const TOTAL_POINTS = 60;
+const BASE_TARGET = 70;
+const SENSITIVITY = 2.5;
+const EQUAL_WEIGHT = 100 / 8;
+
+// Score reactions config
+function getReaction(val) {
+  if (val <= 15) return { emoji: '😰', comment: 'ここから始めよう', color: '#e05a6d', bg: '#fde8ec' };
+  if (val <= 30) return { emoji: '😟', comment: 'まだ伸びしろたっぷり', color: '#d4735c', bg: '#fdeee8' };
+  if (val <= 45) return { emoji: '🤔', comment: 'もう少し頑張りたい', color: '#c08800', bg: '#fff6e0' };
+  if (val <= 60) return { emoji: '😊', comment: 'まずまず!', color: '#7b6fa6', bg: '#ede9ff' };
+  if (val <= 75) return { emoji: '😄', comment: 'いい感じ!', color: '#5a9476', bg: '#e0f5eb' };
+  if (val <= 90) return { emoji: '🤩', comment: 'かなり充実!', color: '#2d8a4e', bg: '#d4fce0' };
+  return { emoji: '🏆', comment: '最高の状態!', color: '#b8860b', bg: '#fff8e0' };
+}
+
+function updateScoreUI(key) {
+  const slider = document.getElementById(`score_${key}`);
+  const val = Number(slider.value);
+  const r = getReaction(val);
+
+  const badge = document.getElementById(`sbadge_${key}`);
+  badge.textContent = val;
+  badge.style.color = r.color;
+  badge.style.background = r.bg;
+
+  const reaction = document.getElementById(`sreact_${key}`);
+  const prevEmoji = reaction.textContent;
+  reaction.textContent = r.emoji;
+  if (prevEmoji !== r.emoji) {
+    reaction.classList.remove('pop');
+    void reaction.offsetWidth;
+    reaction.classList.add('pop');
+  }
+
+  const comment = document.getElementById(`scomment_${key}`);
+  comment.textContent = r.comment;
+  comment.style.color = r.color;
+}
+
+function updateAllWeights() {
+  let total = 0;
+  CATEGORIES.forEach(cat => {
+    total += Number(document.getElementById(`wslider_${cat.key}`).value);
+  });
+  if (total === 0) total = 1;
+  CATEGORIES.forEach(cat => {
+    const raw = Number(document.getElementById(`wslider_${cat.key}`).value);
+    const pct = Math.round(raw / total * 100);
+    document.getElementById(`wpct_${cat.key}`).textContent = pct + '%';
+    document.getElementById(`wbar_${cat.key}`).style.width = pct + '%';
+  });
+}
 
 function buildInputs() {
   const scoreGrid = document.getElementById('scoreInputs');
   const weightGrid = document.getElementById('weightInputs');
 
   CATEGORIES.forEach(cat => {
-    const sDiv = document.createElement('div');
-    sDiv.className = 'input-row';
-    sDiv.innerHTML = `
-      <div class="row-main">
-        <button class="cat-toggle" onclick="this.closest('.input-row').classList.toggle('show-desc')" title="説明を見る">?</button>
+    const r = getReaction(50);
+
+    // Score card
+    const card = document.createElement('div');
+    card.className = 'score-card show-desc';
+    card.innerHTML = `
+      <div class="score-card-top">
+        <button class="cat-toggle" onclick="this.closest('.score-card').classList.toggle('show-desc')" title="説明を見る">?</button>
         <label>${cat.label}</label>
-        <input type="range" min="1" max="10" value="5" id="score_${cat.key}"
-               oninput="document.getElementById('sval_${cat.key}').textContent=this.value">
-        <span class="score-val" id="sval_${cat.key}">5</span>
+        <span class="score-reaction" id="sreact_${cat.key}">${r.emoji}</span>
       </div>
+      <div class="score-slider-row">
+        <input type="range" min="1" max="100" value="50" id="score_${cat.key}"
+               oninput="updateScoreUI('${cat.key}')">
+        <span class="score-badge" id="sbadge_${cat.key}" style="color:${r.color};background:${r.bg}">50</span>
+      </div>
+      <div class="score-comment" id="scomment_${cat.key}" style="color:${r.color}">${r.comment}</div>
       <div class="cat-desc">${cat.desc}</div>
     `;
-    scoreGrid.appendChild(sDiv);
+    scoreGrid.appendChild(card);
 
-    const wDiv = document.createElement('div');
-    wDiv.className = 'weight-row';
-    wDiv.innerHTML = `
-      <label>${cat.label}</label>
-      <input type="number" min="0" max="100" value="" placeholder="0" id="weight_${cat.key}"
-             oninput="updateTotal()">
-      <span class="unit">%</span>
+    // Weight card
+    const wCard = document.createElement('div');
+    wCard.className = 'weight-card';
+    wCard.innerHTML = `
+      <div class="weight-card-top">
+        <label>${cat.label}</label>
+        <input type="range" min="0" max="100" value="50" id="wslider_${cat.key}"
+               oninput="updateAllWeights()">
+        <span class="weight-pct" id="wpct_${cat.key}">13%</span>
+      </div>
+      <div class="weight-bar-wrap">
+        <div class="weight-bar-fill" id="wbar_${cat.key}" style="width:12.5%"></div>
+      </div>
     `;
-    weightGrid.appendChild(wDiv);
+    weightGrid.appendChild(wCard);
   });
+
+  updateAllWeights();
 }
 
-function updateTotal() {
+function calcTargets() {
   let total = 0;
+  const rawWeights = [];
   CATEGORIES.forEach(cat => {
-    total += Number(document.getElementById(`weight_${cat.key}`).value) || 0;
+    const v = Number(document.getElementById(`wslider_${cat.key}`).value);
+    rawWeights.push(v);
+    total += v;
   });
-  document.getElementById('totalVal').textContent = total;
-  const bar = document.getElementById('totalBar');
-  const msg = document.getElementById('totalMsg');
-  if (total === 100) {
-    bar.className = 'total-bar ok';
-    msg.textContent = 'OK!';
-  } else {
-    bar.className = 'total-bar ng';
-    msg.textContent = total < 100 ? `あと${100 - total}%` : `${total - 100}%超過`;
-  }
-}
-
-function calcTargets(weights) {
-  return weights.map(w => {
-    const raw = TOTAL_POINTS * (w / 100);
-    return Math.round(Math.min(10, Math.max(2, raw)) * 10) / 10;
+  if (total === 0) total = 1;
+  const pcts = rawWeights.map(w => w / total * 100);
+  return pcts.map(w => {
+    const raw = BASE_TARGET + SENSITIVITY * (w - EQUAL_WEIGHT);
+    return Math.round(Math.min(100, Math.max(30, raw)));
   });
 }
 
 let chartInstance = null;
 
+function showLoading() {
+  const overlay = document.createElement('div');
+  overlay.className = 'loading-overlay';
+  overlay.id = 'loadingOverlay';
+  overlay.innerHTML = `
+    <div class="loading-spinner"></div>
+    <div class="loading-text">あなたの人生を分析中...</div>
+  `;
+  document.body.appendChild(overlay);
+}
+
+function hideLoading() {
+  const overlay = document.getElementById('loadingOverlay');
+  if (overlay) {
+    overlay.classList.add('fade-out');
+    setTimeout(() => overlay.remove(), 400);
+  }
+}
+
+function fireConfetti() {
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+  const colors = ['#7b6fa6','#9a8bc4','#c48ba0','#6aab8d','#d4a8b8','#f0c040','#5a9476','#e8a49a'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (Math.random() * 8 + 6) + 'px';
+    piece.style.height = (Math.random() * 8 + 6) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    piece.style.animationDelay = (Math.random() * 0.8) + 's';
+    container.appendChild(piece);
+  }
+  setTimeout(() => container.remove(), 4000);
+}
+
+function countUp(el, target, duration) {
+  const start = 0;
+  const startTime = performance.now();
+  function tick(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(start + (target - start) * eased);
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function getTotalMessage(rate) {
+  if (rate <= 30) return '伸びしろしかない! ここからが本番です';
+  if (rate <= 50) return '改善ポイントが見えています。一歩ずつ進もう';
+  if (rate <= 70) return 'いい感じ! さらに高みを目指せます';
+  if (rate <= 85) return '素晴らしい! 理想にかなり近づいています';
+  return '圧巻! あなたの人生は輝いています';
+}
+
 function analyze() {
-  let total = 0;
-  const weights = [];
   const scores = [];
   CATEGORIES.forEach(cat => {
     scores.push(Number(document.getElementById(`score_${cat.key}`).value));
-    const w = Number(document.getElementById(`weight_${cat.key}`).value) || 0;
-    weights.push(w);
-    total += w;
   });
-  if (total !== 100) {
-    alert('重要度の合計を100%にしてください（現在: ' + total + '%）');
-    return;
-  }
+  const targets = calcTargets();
+  const gaps = scores.map((s, i) => s - targets[i]);
+  // Achievement rate: average of (score / target) capped at 100%
+  const achieveRates = scores.map((s, i) => Math.min(s / targets[i], 1));
+  const avgAchieve = Math.round(achieveRates.reduce((a, b) => a + b, 0) / achieveRates.length * 100);
 
-  const targets = calcTargets(weights);
-  const gaps = scores.map((s, i) => +(s - targets[i]).toFixed(1));
+  // Show loading
+  showLoading();
 
-  document.getElementById('result').style.display = 'block';
-  document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    hideLoading();
 
+    setTimeout(() => {
+      fireConfetti();
+
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+
+      // Count up achievement rate
+      const numEl = document.getElementById('totalScoreNum');
+      const target = avgAchieve;
+      const startTime = performance.now();
+      function tickScore(now) {
+        const p = Math.min((now - startTime) / 1200, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        numEl.innerHTML = Math.round(target * eased) + '<span style="font-size:1.5rem">%</span>';
+        if (p < 1) requestAnimationFrame(tickScore);
+      }
+      requestAnimationFrame(tickScore);
+      document.getElementById('totalScoreMsg').textContent = getTotalMessage(avgAchieve);
+
+      renderChart(scores, targets);
+      renderTable(scores, targets, gaps);
+    }, 200);
+  }, 1800);
+}
+
+function renderChart(scores, targets) {
   const ctx = document.getElementById('radarChart').getContext('2d');
   if (chartInstance) chartInstance.destroy();
 
@@ -618,21 +930,21 @@ function analyze() {
         {
           label: '今の現在地',
           data: scores,
-          backgroundColor: 'rgba(108,92,231,0.12)',
-          borderColor: '#6c5ce7',
+          backgroundColor: 'rgba(123,111,166,0.12)',
+          borderColor: '#7b6fa6',
           borderWidth: 2.5,
-          pointBackgroundColor: '#6c5ce7',
+          pointBackgroundColor: '#7b6fa6',
           pointRadius: 5,
           pointHoverRadius: 7,
         },
         {
           label: '理想のバランス',
           data: targets,
-          backgroundColor: 'rgba(236,72,153,0.08)',
-          borderColor: '#ec4899',
+          backgroundColor: 'rgba(196,139,160,0.08)',
+          borderColor: '#c48ba0',
           borderWidth: 2.5,
           borderDash: [6, 4],
-          pointBackgroundColor: '#ec4899',
+          pointBackgroundColor: '#c48ba0',
           pointRadius: 5,
           pointHoverRadius: 7,
         },
@@ -643,9 +955,9 @@ function analyze() {
       scales: {
         r: {
           min: 0,
-          max: 10,
+          max: 100,
           ticks: {
-            stepSize: 2,
+            stepSize: 20,
             backdropColor: 'transparent',
             font: { size: 10, family: 'Outfit' },
             color: '#a8a3c0',
@@ -673,44 +985,85 @@ function analyze() {
     },
   });
 
-  const tbody = document.getElementById('gapBody');
-  tbody.innerHTML = '';
+}
+
+function renderTable(scores, targets, gaps) {
+  const list = document.getElementById('gapList');
+  list.innerHTML = '';
 
   const items = CATEGORIES.map((cat, i) => ({
     label: cat.label,
     score: scores[i],
     target: targets[i],
     gap: gaps[i],
+    achieve: Math.round(Math.min(scores[i] / targets[i], 1) * 100),
   }));
-  items.sort((a, b) => a.gap - b.gap);
+  // Sort by achievement rate ascending (most needing improvement first)
+  items.sort((a, b) => a.achieve - b.achieve);
 
-  items.forEach(item => {
-    const tr = document.createElement('tr');
-    const gapClass = item.gap < 0 ? 'gap-negative' : item.gap > 0 ? 'gap-positive' : 'gap-zero';
-    const gapSign = item.gap > 0 ? '+' : '';
-    const barWidth = Math.min(Math.abs(item.gap) / 6 * 100, 100);
-    const barClass = item.gap < 0 ? 'deficit' : 'surplus';
+  items.forEach((item, idx) => {
+    let tagText, tagClass;
+    if (item.achieve >= 100) { tagText = '達成!'; tagClass = 'tag-low'; }
+    else if (item.achieve >= 70) { tagText = 'もう少し'; tagClass = 'tag-mid'; }
+    else { tagText = '要改善'; tagClass = 'tag-high'; }
 
-    let priority = '', pClass = '';
-    if (item.gap <= -3) { priority = '要改善'; pClass = 'priority-high'; }
-    else if (item.gap < 0) { priority = '注意'; pClass = 'priority-mid'; }
-    else { priority = '良好'; pClass = 'priority-low'; }
+    const achieveColor = item.achieve >= 100 ? '#2d8a4e' : item.achieve >= 70 ? '#c08800' : '#b56b7e';
 
-    tr.innerHTML = `
-      <td>${item.label}</td>
-      <td>${item.score}</td>
-      <td>${item.target}</td>
-      <td class="${gapClass}">${gapSign}${item.gap}</td>
-      <td class="gap-bar-cell">
-        <div class="gap-bar ${barClass}" style="width:${barWidth}%"></div>
-      </td>
-      <td><span class="priority-tag ${pClass}">${priority}</span></td>
+    const card = document.createElement('div');
+    card.className = 'gap-card';
+    card.innerHTML = `
+      <div class="gap-card-top">
+        <span class="gap-card-label">${item.label}</span>
+        <span class="gap-card-tag ${tagClass}">${tagText}</span>
+      </div>
+      <div class="gap-bar-track">
+        <div class="gap-bar-current" style="width:0%"></div>
+        <div class="gap-bar-target" style="left:${item.target}%" data-label="理想 ${item.target}"></div>
+      </div>
+      <div class="gap-bar-labels">
+        <span class="current-label">現在 ${item.score}</span>
+        <span class="achieve-label" style="color:${achieveColor}">${item.achieve}%</span>
+        <span class="target-label">理想 ${item.target}</span>
+      </div>
     `;
-    tbody.appendChild(tr);
+    list.appendChild(card);
+
+    // Staggered animation: slide in card, then animate bar
+    setTimeout(() => {
+      card.classList.add('row-visible');
+      setTimeout(() => {
+        card.querySelector('.gap-bar-current').style.width = item.score + '%';
+      }, 200);
+    }, 300 + idx * 150);
   });
 }
 
 buildInputs();
+
+// Floating particles
+(function() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 6 + 3;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.bottom = '-10px';
+    p.style.animationDuration = (Math.random() * 6 + 6) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    container.appendChild(p);
+  }
+})();
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
